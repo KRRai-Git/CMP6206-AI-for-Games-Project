@@ -13,6 +13,8 @@ public class AISensor : MonoBehaviour
     public Color meshColor = new Color(1f, 0f, 0f, 0.35f);
     public int scanFrequency = 30;
     public LayerMask layers;
+
+
     public List<GameObject> Objects = new List<GameObject>();
 
 
@@ -58,6 +60,13 @@ public class AISensor : MonoBehaviour
         Vector3 direction = dest - origin;
 
         if (direction.y < 0 || direction.y > height)
+        {
+            return false;
+        }
+
+        direction.y = 0;
+        float deltaAngle = Vector3.Angle(direction, transform.forward);
+        if(deltaAngle > angle)
         {
             return false;
         }
@@ -158,7 +167,7 @@ public class AISensor : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (mesh == null)
+        if (mesh != null)
         {
             Gizmos.color = meshColor;
             Gizmos.DrawMesh(mesh, transform.position, transform.rotation);
